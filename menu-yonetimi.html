@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menü Yönetimi - Restoran Adisyon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="menu-styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>
+                Restoran Adisyon - Menü Yönetimi
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-home me-2"></i>Ana Sayfa
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Sol Panel - Kategori ve Ürün Ekleme -->
+            <div class="col-md-4">
+                <!-- Kategori Yönetimi -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tags me-2"></i>Kategori Yönetimi
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="kategoriAd" class="form-label fw-bold">Kategori Adı:</label>
+                            <input type="text" id="kategoriAd" class="form-control" placeholder="Örn: Ana Yemekler">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success" onclick="kategoriEkle()">
+                                <i class="fas fa-plus me-2"></i>Kategori Ekle
+                            </button>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-list me-2"></i>Mevcut Kategoriler
+                        </h6>
+                        <div id="kategorilerListesi" class="list-group">
+                            <!-- Kategoriler buraya eklenecek -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ürün Ekleme -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plus-circle me-2"></i>Yeni Ürün Ekle
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="urunAd" class="form-label fw-bold">Ürün Adı:</label>
+                            <input type="text" id="urunAd" class="form-control" placeholder="Örn: Döner">
+                        </div>
+                        <div class="mb-3">
+                            <label for="urunKategori" class="form-label fw-bold">Kategori:</label>
+                            <select id="urunKategori" class="form-select">
+                                <option value="">Kategori Seçin</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="urunFiyat" class="form-label fw-bold">Fiyat (₺):</label>
+                            <input type="number" id="urunFiyat" class="form-control" placeholder="0.00" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label for="urunAciklama" class="form-label fw-bold">Açıklama:</label>
+                            <textarea id="urunAciklama" class="form-control" rows="2" placeholder="Ürün açıklaması (opsiyonel)"></textarea>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="urunEkle()">
+                                <i class="fas fa-save me-2"></i>Ürün Ekle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - Ürün Listesi ve Düzenleme -->
+            <div class="col-md-8">
+                <!-- Filtreler -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="filtreKategori" class="form-label fw-bold">Kategori Filtresi:</label>
+                                <select id="filtreKategori" class="form-select" onchange="urunleriFiltrele()">
+                                    <option value="">Tüm Kategoriler</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="filtreArama" class="form-label fw-bold">Arama:</label>
+                                <input type="text" id="filtreArama" class="form-control" placeholder="Ürün ara..." onkeyup="urunleriFiltrele()">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button class="btn btn-outline-secondary w-100" onclick="filtreleriTemizle()">
+                                    <i class="fas fa-times me-2"></i>Filtreleri Temizle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ürün Listesi -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-alt me-2"></i>Ürün Listesi
+                        </h5>
+                        <span class="badge bg-primary fs-6" id="urunSayisi">0 Ürün</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ürün Adı</th>
+                                        <th>Kategori</th>
+                                        <th>Fiyat</th>
+                                        <th>Açıklama</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="urunlerTablosu">
+                                    <!-- Ürünler buraya eklenecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ürün Düzenleme Modal -->
+    <div class="modal fade" id="urunDuzenleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit me-2"></i>Ürün Düzenle
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="duzenleUrunId">
+                    <div class="mb-3">
+                        <label for="duzenleUrunAd" class="form-label fw-bold">Ürün Adı:</label>
+                        <input type="text" id="duzenleUrunAd" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="duzenleUrunKategori" class="form-label fw-bold">Kategori:</label>
+                        <select id="duzenleUrunKategori" class="form-select">
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="duzenleUrunFiyat" class="form-label fw-bold">Fiyat (₺):</label>
+                        <input type="number" id="duzenleUrunFiyat" class="form-control" step="0.01" min="0">
+                    </div>
+                    <div class="mb-3">
+                        <label for="duzenleUrunAciklama" class="form-label fw-bold">Açıklama:</label>
+                        <textarea id="duzenleUrunAciklama" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>İptal
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="urunGuncelle()">
+                        <i class="fas fa-save me-2"></i>Güncelle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori Silme Onay Modal -->
+    <div class="modal fade" id="kategoriSilModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Kategori Silme
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong id="silinecekKategoriAd"></strong> kategorisini silmek istediğinizden emin misiniz?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Dikkat:</strong> Bu kategoriye ait tüm ürünler de silinecektir!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>İptal
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="kategoriSilOnayla()">
+                        <i class="fas fa-trash me-2"></i>Evet, Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="menu-script.js"></script>
+</body>
+</html> 

@@ -1,92 +1,71 @@
-# Restoran Adisyon Programı
+# Restaurant Checkout Program
 
-Bu proje, Electron framework kullanılarak geliştirilmiş modern bir restoran adisyon programıdır. JavaScript, CSS ve Bootstrap teknolojileri kullanılarak masaüstü uygulaması olarak çalışır.
+This project is a modern restaurant checkout program developed using the Electron framework. It runs as a desktop application using JavaScript, CSS, and Bootstrap technologies.
 
-## Özellikler
+## Features
 
-- 🍽️ **Ürün Kategorileri**: Yemekler, İçecekler, Tatlılar, Salatalar
-- 🔍 **Arama ve Filtreleme**: Ürün adına göre arama, kategoriye göre filtreleme
-- 📝 **Adisyon Yönetimi**: Ürün ekleme, adet değiştirme, silme
-- 💰 **Otomatik Hesaplama**: KDV dahil toplam hesaplama
-- 💾 **Kaydetme**: Adisyonları JSON formatında kaydetme
-- 🖨️ **Yazdırma**: Adisyonları metin dosyası olarak yazdırma
-- ⏰ **Gerçek Zamanlı Saat**: Canlı saat göstergesi
-- 🎨 **Modern Arayüz**: Bootstrap ile responsive tasarım
+- 🍽️ **Product Categories**: Meals, Beverages, Desserts, Salads
+- 🔍 **Search and Filter**: Search by product name, filter by category
+- 📝 **Ticket Management**: Add, change quantity, delete products
+- 💰 **Automatic Calculation**: Calculate totals including VAT
+- 💾 **Save**: Save invoices in JSON format
+- 🖨️ **Print**: Print invoices as text files
+- ⏰ **Real-Time Clock**: Live time display
+- 🎨 **Modern Interface**: Responsive design with Bootstrap
 
-## Kurulum
+## Installation
 
-### Gereksinimler
-- Node.js (v14 veya üzeri)
-- npm veya yarn
+### Requirements
+- Node.js (v14 or later)
+- npm or yarn
 
-### Adımlar
+### Steps
 
-1. **Bağımlılıkları yükleyin:**
+1. **Dependencies Install:**
 ```bash
 npm install
 ```
 
-2. **Uygulamayı çalıştırın:**
+2. **Run the application:**
 ```bash
 npm start
 ```
 
-3. **Exe dosyası oluşturun:**
+3. **Create an exe file:**
 ```bash
 npm run dist
 ```
 
-## Kullanım
+## Usage
 
-1. **Masa ve Garson Bilgileri**: Sağ panelde masa numarası ve garson adını girin
-2. **Ürün Seçimi**: Sol panelden istediğiniz ürünü seçin
-3. **Adet Belirleme**: Modal pencerede ürün adetini belirleyin
-4. **Adisyon Yönetimi**: Sağ panelde ürünleri düzenleyebilir, silebilirsiniz
-5. **Kaydetme/Yazdırma**: Adisyonu kaydedebilir veya yazdırabilirsiniz
+1. **Table and Waiter Information**: Enter the table number and waiter name in the right panel.
+2. **Product Selection**: Select the desired product in the left panel.
+3. **Quantity Setting**: Set the product quantity in the modal window.
+4. **Ticket Management**: Edit and delete products in the right panel.
+5. **Save/Print**: Save or print the ticket.
 
-## Dosya Yapısı
+## File Structure
 
 ```
-restoran-adisyon/
-├── main.js              # Electron ana süreç
-├── preload.js           # Preload script
-├── index.html           # Ana HTML dosyası
-├── styles.css           # CSS stilleri
-├── script.js            # JavaScript fonksiyonları
-├── package.json         # Proje konfigürasyonu
-├── README.md           # Bu dosya
-└── adisyonlar/         # Kaydedilen adisyonlar (otomatik oluşur)
+restaurant-ticket/
+├── main.js # Electron main process
+├── preload.js # Preload script
+├── index.html # Main HTML file
+├── styles.css # CSS styles
+├── script.js # JavaScript functions
+├── package.json # Project configuration
+├── README.md # This file
+└── tickets/ # Saved tickets (automatically generated)
 ```
 
-## Teknolojiler
+## Technologies
 
-- **Electron**: Masaüstü uygulama framework'ü
-- **HTML5**: Yapısal markup
-- **CSS3**: Stil ve animasyonlar
-- **JavaScript (ES6+)**: İnteraktif fonksiyonlar
+- **Electron**: Desktop application framework
+- **HTML5**: Structured markup
+- **CSS3**: Styles and animations
+- **JavaScript (ES6+)**: Interactive functions
 - **Bootstrap 5**: Responsive UI framework
-- **Font Awesome**: İkonlar
+- **Font Awesome**: Icons
 
-## Özelleştirme
+<img width="1366" height="768" alt="112" src="https://github.com/user-attachments/assets/4d688256-bd2d-49fa-ae8f-7073a26ccd08" />
 
-### Yeni Ürün Ekleme
-`script.js` dosyasındaki `urunVeritabani` array'ine yeni ürünler ekleyebilirsiniz:
-
-```javascript
-{ id: 25, ad: "Yeni Ürün", fiyat: 50.00, kategori: "Yemekler" }
-```
-
-### KDV Oranı Değiştirme
-`script.js` dosyasındaki `toplamHesapla()` fonksiyonunda KDV oranını değiştirebilirsiniz:
-
-```javascript
-const kdv = araToplam * 0.18; // %18 KDV
-```
-
-## Lisans
-
-MIT License
-
-## Geliştirici
-
-Bu proje eğitim amaçlı geliştirilmiştir. 
